@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.BreasyPrank" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">#2B5482</item>
+        <item name="colorPrimaryDark">#2B5482</item>
+        <item name="colorAccent">#2994E2</item>
+        <item name="android:statusBarColor">#2B5482</item>
+        <item name="android:navigationBarColor">#10202F</item>
+    </style>
+
+    <style name="Theme.BreasyWallet" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">#91C7C7</item>
+        <item name="colorPrimaryDark">#91C7C7</item>
+        <item name="colorAccent">#2994E2</item>
+        <item name="android:statusBarColor">#91C7C7</item>
+        <item name="android:navigationBarColor">#F1F1F1</item>
+    </style>
+</resources>

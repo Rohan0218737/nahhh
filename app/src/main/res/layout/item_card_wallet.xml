@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/cardSlotRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_card_breasy_wallet"
+        android:paddingStart="15dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="11dp">
+
+        <TextView
+            android:id="@+id/tvWalletTag"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="wallet"
+            android:textColor="#EEF8F7"
+            android:textSize="12sp" />
+
+        <ImageView
+            android:id="@+id/ivCardCdaLogo"
+            android:layout_width="68dp"
+            android:layout_height="20dp"
+            android:layout_alignParentEnd="true"
+            android:layout_marginTop="2dp"
+            android:scaleType="fitEnd"
+            android:src="@drawable/img_cda_logo" />
+
+        <TextView
+            android:id="@+id/tvCdaOperator"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tvWalletTag"
+            android:layout_marginTop="3dp"
+            android:lineSpacingMultiplier="0.92"
+            android:text="CDA VENDING
+SRL"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvCardBalance"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:letterSpacing="-0.02"
+            android:text="0,10 €"
+            android:textColor="#FFFFFF"
+            android:textSize="32sp"
+            android:textStyle="bold" />
+    </RelativeLayout>
+</FrameLayout>

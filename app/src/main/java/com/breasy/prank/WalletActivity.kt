@@ -1,13 +1,11 @@
 package com.breasy.prank
 
-import android.animation.ObjectAnimator
 import android.animation.ValueAnimator
 import android.app.AlertDialog
 import android.os.Bundle
 import android.text.InputType
 import android.view.View
 import android.view.ViewGroup
-import android.view.animation.AccelerateDecelerateInterpolator
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
@@ -50,15 +48,11 @@ class WalletActivity : AppCompatActivity() {
         findViewById<View>(R.id.btnWalletAddMethod).setOnClickListener {
             Toast.makeText(this, "Nessun nuovo metodo disponibile", Toast.LENGTH_SHORT).show()
         }
+    }
 
-        val coins = findViewById<View>(R.id.ivCoinsStack)
-        ObjectAnimator.ofFloat(coins, "translationY", -3f, 3f).apply {
-            duration = 2000L
-            interpolator = AccelerateDecelerateInterpolator()
-            repeatMode = ValueAnimator.REVERSE
-            repeatCount = ValueAnimator.INFINITE
-            start()
-        }
+    override fun finish() {
+        super.finish()
+        overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right)
     }
 
     private fun registerSecretTap() {

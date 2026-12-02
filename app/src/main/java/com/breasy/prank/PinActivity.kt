@@ -66,6 +66,11 @@ class PinActivity : AppCompatActivity() {
         updateBoxes()
     }
 
+    override fun finish() {
+        super.finish()
+        overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right)
+    }
+
     private fun updateBoxes() {
         for (i in 0 until 6) {
             boxes[i].text = if (i < enteredDigits.length) "•" else ""

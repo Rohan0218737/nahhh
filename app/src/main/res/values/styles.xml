@@ -1,18 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.BreasyPrank" parent="Theme.MaterialComponents.Light.NoActionBar">
+    <style name="Theme.BreasyPrank" parent="Theme.MaterialComponents.NoActionBar">
         <item name="colorPrimary">#2B5482</item>
         <item name="colorPrimaryDark">#2B5482</item>
         <item name="colorAccent">#2994E2</item>
+        <item name="android:windowBackground">@drawable/bg_home_gradient</item>
         <item name="android:statusBarColor">#2B5482</item>
         <item name="android:navigationBarColor">#10202F</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
     </style>
 
     <style name="Theme.BreasyWallet" parent="Theme.MaterialComponents.Light.NoActionBar">
         <item name="colorPrimary">#91C7C7</item>
         <item name="colorPrimaryDark">#91C7C7</item>
         <item name="colorAccent">#2994E2</item>
+        <item name="android:windowBackground">#91C7C7</item>
         <item name="android:statusBarColor">#91C7C7</item>
-        <item name="android:navigationBarColor">#F1F1F1</item>
+        <item name="android:navigationBarColor">#FAFAFA</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">true</item>
     </style>
 </resources>

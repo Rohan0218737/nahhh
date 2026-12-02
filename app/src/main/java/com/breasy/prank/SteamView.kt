@@ -26,18 +26,18 @@ class SteamView @JvmOverloads constructor(
 
     private val plumePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
-        maskFilter = BlurMaskFilter(14f, BlurMaskFilter.Blur.NORMAL)
+        maskFilter = BlurMaskFilter(13f, BlurMaskFilter.Blur.NORMAL)
     }
 
     private val wispPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeCap = Paint.Cap.ROUND
-        maskFilter = BlurMaskFilter(8f, BlurMaskFilter.Blur.NORMAL)
-        color = Color.argb(34, 155, 195, 232)
+        maskFilter = BlurMaskFilter(7f, BlurMaskFilter.Blur.NORMAL)
+        color = Color.argb(38, 155, 198, 236)
     }
 
     private val animator = ValueAnimator.ofFloat(0f, (2.0 * PI).toFloat()).apply {
-        duration = 3600L
+        duration = 3400L
         repeatCount = ValueAnimator.INFINITE
         interpolator = LinearInterpolator()
         addUpdateListener {
@@ -67,54 +67,55 @@ class SteamView @JvmOverloads constructor(
         // Origine esatta sopra la tazzina bianca in mano al ragazzo
         val cupX = width * 0.495f
         val cupY = height * 0.415f
-        val topX = width * 0.77f
-        val topY = height * 0.11f
+        val topX = width * 0.775f
+        val topY = height * 0.115f
 
-        val wave1 = sin(phase.toDouble()).toFloat() * (width * 0.022f)
-        val wave2 = sin((phase + 1.6).toDouble()).toFloat() * (width * 0.018f)
+        val wave1 = sin(phase.toDouble()).toFloat() * (width * 0.024f)
+        val wave2 = sin((phase + 1.7).toDouble()).toFloat() * (width * 0.020f)
+        val riseShift = sin((phase * 0.5).toDouble()).toFloat() * (height * 0.012f)
 
         plumePaint.shader = LinearGradient(
-            cupX, cupY, topX, topY,
+            cupX, cupY, topX, topY + riseShift,
             intArrayOf(
-                Color.argb(46, 145, 188, 228),
-                Color.argb(32, 130, 175, 220),
-                Color.argb(0, 130, 175, 220)
+                Color.argb(52, 148, 192, 234),
+                Color.argb(34, 132, 178, 224),
+                Color.argb(0, 132, 178, 224)
             ),
-            floatArrayOf(0f, 0.55f, 1f),
+            floatArrayOf(0f, 0.58f, 1f),
             Shader.TileMode.CLAMP
         )
 
         plumePath.reset()
-        plumePath.moveTo(cupX - width * 0.025f, cupY)
+        plumePath.moveTo(cupX - width * 0.024f, cupY)
         plumePath.cubicTo(
             cupX + width * 0.02f + wave1,
             cupY - height * 0.11f,
             topX - width * 0.14f - wave2,
-            topY + height * 0.13f,
+            topY + height * 0.13f + riseShift,
             topX - width * 0.05f + wave1,
-            topY
+            topY + riseShift
         )
         plumePath.cubicTo(
             topX + width * 0.06f + wave2,
-            topY + height * 0.03f,
+            topY + height * 0.03f + riseShift,
             topX + width * 0.02f - wave1,
-            topY + height * 0.16f,
-            cupX + width * 0.035f,
+            topY + height * 0.16f + riseShift,
+            cupX + width * 0.034f,
             cupY + height * 0.01f
         )
         plumePath.close()
         canvas.drawPath(plumePath, plumePaint)
 
-        wispPaint.strokeWidth = width * 0.026f
+        wispPaint.strokeWidth = width * 0.024f
         wispPath.reset()
         wispPath.moveTo(cupX + width * 0.005f, cupY - height * 0.01f)
         wispPath.cubicTo(
             cupX + width * 0.06f - wave2,
             cupY - height * 0.12f,
             topX - width * 0.11f + wave1,
-            topY + height * 0.10f,
+            topY + height * 0.10f + riseShift,
             topX + wave2,
-            topY + height * 0.02f
+            topY + height * 0.02f + riseShift
         )
         canvas.drawPath(wispPath, wispPaint)
     }

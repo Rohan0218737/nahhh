@@ -19,12 +19,12 @@
             android:lineSpacingExtra="2dp"
             android:text="aggiungi metodo
 di pagamento"
-            android:textColor="#B5CBE0"
-            android:textSize="14sp" />
+            android:textColor="#B8CCE0"
+            android:textSize="13.5sp" />
 
         <ImageView
-            android:layout_width="30dp"
-            android:layout_height="30dp"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
             android:layout_marginTop="12dp"
             android:src="@drawable/ic_circle_plus" />
     </LinearLayout>

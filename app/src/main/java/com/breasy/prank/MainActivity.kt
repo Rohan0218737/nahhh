@@ -1,5 +1,6 @@
 package com.breasy.prank
 
+import android.animation.AnimatorSet
 import android.animation.ObjectAnimator
 import android.animation.ValueAnimator
 import android.app.AlertDialog
@@ -55,17 +56,18 @@ class MainActivity : AppCompatActivity() {
         findViewById<View>(R.id.btnProfileHex).setOnClickListener { view ->
             pulseClick(view)
             startActivity(Intent(this, PinActivity::class.java))
+            overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left)
         }
 
         vpPaymentCards = findViewById(R.id.vpPaymentCards)
         dashIndicatorContainer = findViewById(R.id.dashIndicatorContainer)
 
-        // Calcolo proporzionale 1:1 rispetto all'app Breasy originale:
-        // card centrale = 57.2% larghezza schermo, gap tra card = 7.0%, anteprima laterale = 14.4% per lato
+        // Proporzioni esatte rilevate dall'app originale Breasy:
+        // card centrale = 56.7% larghezza schermo, gap tra card = 6.9%, anteprima laterale = 14.7% per lato
         val screenWidth = resources.displayMetrics.widthPixels
-        cardSlotSidePaddingPx = (screenWidth * 0.035f).toInt()
-        val pagerSidePaddingPx = (screenWidth * 0.179f).toInt()
-        val cardHeightPx = (screenWidth * 0.353f).toInt()
+        cardSlotSidePaddingPx = (screenWidth * 0.0346f).toInt()
+        val pagerSidePaddingPx = (screenWidth * 0.1818f).toInt()
+        val cardHeightPx = (screenWidth * 0.351f).toInt()
 
         vpPaymentCards.layoutParams = vpPaymentCards.layoutParams.apply {
             height = cardHeightPx
@@ -79,8 +81,7 @@ class MainActivity : AppCompatActivity() {
             }
         })
 
-        startLoadingDotsAnimation()
-        startIllustrationFloatAnimation()
+        startLoadingDotsWaveAnimation()
     }
 
     override fun onResume() {
@@ -98,6 +99,7 @@ class MainActivity : AppCompatActivity() {
             slotSidePaddingPx = cardSlotSidePaddingPx,
             onWalletClick = {
                 startActivity(Intent(this, WalletActivity::class.java))
+                overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left)
             },
             onGpayClick = {
                 Toast.makeText(this, "Google Pay collegato", Toast.LENGTH_SHORT).show()
@@ -118,11 +120,11 @@ class MainActivity : AppCompatActivity() {
         val density = resources.displayMetrics.density
         for (i in 0 until total) {
             val dash = View(this)
-            val widthPx = ((if (i == selected) 24 else 11) * density).toInt()
+            val widthPx = ((if (i == selected) 22 else 10) * density).toInt()
             val heightPx = (3.0f * density).toInt().coerceAtLeast(3)
             val params = LinearLayout.LayoutParams(widthPx, heightPx).apply {
-                marginStart = (4 * density).toInt()
-                marginEnd = (4 * density).toInt()
+                marginStart = (3 * density).toInt()
+                marginEnd = (3 * density).toInt()
             }
             dash.layoutParams = params
             dash.setBackgroundResource(
@@ -132,45 +134,47 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun startLoadingDotsAnimation() {
+    private fun startLoadingDotsWaveAnimation() {
+        val density = resources.displayMetrics.density
+        val jumpPx = -5.5f * density
         val dots = listOf<View>(
             findViewById(R.id.loadDot1),
             findViewById(R.id.loadDot2),
             findViewById(R.id.loadDot3)
         )
         dots.forEachIndexed { index, dot ->
-            ObjectAnimator.ofFloat(dot, "alpha", 0.25f, 1.0f).apply {
-                duration = 550L
-                startDelay = (index * 180).toLong()
-                repeatMode = ValueAnimator.REVERSE
-                repeatCount = ValueAnimator.INFINITE
+            val jumpUp = ObjectAnimator.ofFloat(dot, "translationY", 0f, jumpPx).apply {
+                duration = 320L
+                interpolator = AccelerateDecelerateInterpolator()
+            }
+            val jumpDown = ObjectAnimator.ofFloat(dot, "translationY", jumpPx, 0f).apply {
+                duration = 320L
+                interpolator = AccelerateDecelerateInterpolator()
+            }
+            val pause = ObjectAnimator.ofFloat(dot, "translationY", 0f, 0f).apply {
+                duration = 420L
+            }
+            val alphaPulse = ObjectAnimator.ofFloat(dot, "alpha", 0.45f, 1.0f, 0.45f).apply {
+                duration = 640L
+            }
+            val wave = AnimatorSet().apply {
+                play(jumpUp).with(alphaPulse)
+                play(jumpDown).after(jumpUp)
+                play(pause).after(jumpDown)
+            }
+            AnimatorSet().apply {
+                play(wave)
+                startDelay = (index * 165).toLong()
+                addListener(object : android.animation.AnimatorListenerAdapter() {
+                    override fun onAnimationEnd(animation: android.animation.Animator) {
+                        if (dot.isAttachedToWindow) {
+                            startDelay = 0L
+                            start()
+                        }
+                    }
+                })
                 start()
             }
-            ObjectAnimator.ofFloat(dot, "scaleX", 0.85f, 1.25f).apply {
-                duration = 550L
-                startDelay = (index * 180).toLong()
-                repeatMode = ValueAnimator.REVERSE
-                repeatCount = ValueAnimator.INFINITE
-                start()
-            }
-            ObjectAnimator.ofFloat(dot, "scaleY", 0.85f, 1.25f).apply {
-                duration = 550L
-                startDelay = (index * 180).toLong()
-                repeatMode = ValueAnimator.REVERSE
-                repeatCount = ValueAnimator.INFINITE
-                start()
-            }
-        }
-    }
-
-    private fun startIllustrationFloatAnimation() {
-        val wrapper = findViewById<View>(R.id.illustrationWrapper)
-        ObjectAnimator.ofFloat(wrapper, "translationY", -3f, 4f).apply {
-            duration = 2800L
-            interpolator = AccelerateDecelerateInterpolator()
-            repeatMode = ValueAnimator.REVERSE
-            repeatCount = ValueAnimator.INFINITE
-            start()
         }
     }
 

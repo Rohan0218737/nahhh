@@ -75,7 +75,6 @@ class WalletActivity : AppCompatActivity() {
             }
         }
 
-        // Toccando lo spazio libero del foglio bianco sopra il pannello blu si richiude la ricerca
         findViewById<View>(R.id.walletSheetRoot).setOnClickListener {
             if (isCoinSearchOpen) {
                 closeCoinSearchSheet()

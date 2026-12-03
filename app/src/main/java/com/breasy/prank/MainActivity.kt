@@ -1,16 +1,18 @@
 package com.breasy.prank
 
+import android.animation.AnimatorListenerAdapter
 import android.animation.AnimatorSet
 import android.animation.ObjectAnimator
-import android.animation.ValueAnimator
 import android.app.AlertDialog
 import android.content.Intent
+import android.graphics.Paint
 import android.graphics.Typeface
 import android.os.Bundle
 import android.text.InputType
 import android.text.SpannableString
 import android.text.Spanned
-import android.text.style.StyleSpan
+import android.text.TextPaint
+import android.text.style.MetricAffectingSpan
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -21,6 +23,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.res.ResourcesCompat
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.widget.ViewPager2
 import java.util.Locale
@@ -39,9 +42,15 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
 
         val tvLine1 = findViewById<TextView>(R.id.tvGreetingLine1)
+        val poppinsBold = ResourcesCompat.getFont(this, R.font.poppins_bold)
+        val poppinsItalic = ResourcesCompat.getFont(this, R.font.poppins_italic)
         val spannable = SpannableString("Ehi Rohan,")
-        spannable.setSpan(StyleSpan(Typeface.BOLD), 0, 3, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-        spannable.setSpan(StyleSpan(Typeface.ITALIC), 4, 10, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        if (poppinsBold != null) {
+            spannable.setSpan(CustomTypefaceSpan(poppinsBold), 0, 3, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        }
+        if (poppinsItalic != null) {
+            spannable.setSpan(CustomTypefaceSpan(poppinsItalic), 4, 10, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        }
         tvLine1.text = spannable
 
         // 5 tap rapidi su "Ehi Rohan," oppure su "I tuoi metodi di pagamento" aprono il pannello segreto
@@ -62,8 +71,6 @@ class MainActivity : AppCompatActivity() {
         vpPaymentCards = findViewById(R.id.vpPaymentCards)
         dashIndicatorContainer = findViewById(R.id.dashIndicatorContainer)
 
-        // Proporzioni esatte rilevate dall'app originale Breasy:
-        // card centrale = 56.7% larghezza schermo, gap tra card = 6.9%, anteprima laterale = 14.7% per lato
         val screenWidth = resources.displayMetrics.widthPixels
         cardSlotSidePaddingPx = (screenWidth * 0.0346f).toInt()
         val pagerSidePaddingPx = (screenWidth * 0.1818f).toInt()
@@ -165,7 +172,7 @@ class MainActivity : AppCompatActivity() {
             AnimatorSet().apply {
                 play(wave)
                 startDelay = (index * 165).toLong()
-                addListener(object : android.animation.AnimatorListenerAdapter() {
+                addListener(object : AnimatorListenerAdapter() {
                     override fun onAnimationEnd(animation: android.animation.Animator) {
                         if (dot.isAttachedToWindow) {
                             startDelay = 0L
@@ -250,6 +257,20 @@ class MainActivity : AppCompatActivity() {
             }
             .setNegativeButton("Annulla", null)
             .show()
+    }
+
+    private class CustomTypefaceSpan(private val newType: Typeface) : MetricAffectingSpan() {
+        override fun updateDrawState(ds: TextPaint) {
+            applyCustomTypeFace(ds, newType)
+        }
+
+        override fun updateMeasureState(paint: TextPaint) {
+            applyCustomTypeFace(paint, newType)
+        }
+
+        private fun applyCustomTypeFace(paint: Paint, tf: Typeface) {
+            paint.typeface = tf
+        }
     }
 
     class PaymentCarouselAdapter(

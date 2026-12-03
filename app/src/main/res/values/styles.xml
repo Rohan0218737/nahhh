@@ -4,6 +4,8 @@
         <item name="colorPrimary">#2B5482</item>
         <item name="colorPrimaryDark">#2B5482</item>
         <item name="colorAccent">#2994E2</item>
+        <item name="android:fontFamily">@font/poppins_regular</item>
+        <item name="fontFamily">@font/poppins_regular</item>
         <item name="android:windowBackground">@drawable/bg_home_gradient</item>
         <item name="android:statusBarColor">#2B5482</item>
         <item name="android:navigationBarColor">#10202F</item>
@@ -15,6 +17,8 @@
         <item name="colorPrimary">#9FD0CF</item>
         <item name="colorPrimaryDark">#9FD0CF</item>
         <item name="colorAccent">#2994E2</item>
+        <item name="android:fontFamily">@font/poppins_regular</item>
+        <item name="fontFamily">@font/poppins_regular</item>
         <item name="android:windowBackground">#9FD0CF</item>
         <item name="android:statusBarColor">#9FD0CF</item>
         <item name="android:navigationBarColor">#F4F4F4</item>

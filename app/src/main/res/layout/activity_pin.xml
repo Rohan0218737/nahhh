@@ -7,9 +7,9 @@
 
     <ImageView
         android:id="@+id/ivPinCup"
-        android:layout_width="54dp"
-        android:layout_height="66dp"
-        android:layout_marginTop="62dp"
+        android:layout_width="52dp"
+        android:layout_height="70dp"
+        android:layout_marginTop="58dp"
         android:src="@drawable/ic_breasy_cup"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -20,10 +20,10 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="14dp"
+        android:fontFamily="@font/poppins_bold"
         android:text="Accedi"
         android:textColor="#FFFFFF"
-        android:textSize="22sp"
-        android:textStyle="bold"
+        android:textSize="21sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/ivPinCup" />
@@ -32,10 +32,11 @@
         android:id="@+id/tvPinSubtitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="4dp"
+        android:fontFamily="@font/poppins_regular"
         android:text="Inserisci il tuo codice PIN"
         android:textColor="#B5CBE0"
-        android:textSize="14sp"
+        android:textSize="13.5sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvPinTitle" />
@@ -44,7 +45,7 @@
         android:id="@+id/pinBoxesRow"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
+        android:layout_marginTop="22dp"
         android:orientation="horizontal"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -114,10 +115,11 @@
         android:id="@+id/tvForgotPin"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
+        android:layout_marginTop="22dp"
+        android:fontFamily="@font/poppins_regular"
         android:text="Hai dimenticato il PIN?"
         android:textColor="#B5CBE0"
-        android:textSize="14sp"
+        android:textSize="13.5sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/pinBoxesRow" />
@@ -126,7 +128,7 @@
         android:id="@+id/keypadContainer"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="34dp"
+        android:layout_marginTop="30dp"
         android:gravity="center"
         android:orientation="vertical"
         app:layout_constraintEnd_toEndOf="parent"
@@ -143,6 +145,7 @@
                 android:layout_width="68dp"
                 android:layout_height="68dp"
                 android:background="@drawable/bg_pin_key"
+                android:fontFamily="@font/poppins_semibold"
                 android:gravity="center"
                 android:text="1"
                 android:textColor="#FFFFFF"
@@ -154,6 +157,7 @@
                 android:layout_height="68dp"
                 android:layout_marginStart="20dp"
                 android:background="@drawable/bg_pin_key"
+                android:fontFamily="@font/poppins_semibold"
                 android:gravity="center"
                 android:text="2"
                 android:textColor="#FFFFFF"
@@ -165,6 +169,7 @@
                 android:layout_height="68dp"
                 android:layout_marginStart="20dp"
                 android:background="@drawable/bg_pin_key"
+                android:fontFamily="@font/poppins_semibold"
                 android:gravity="center"
                 android:text="3"
                 android:textColor="#FFFFFF"
@@ -182,6 +187,7 @@
                 android:layout_width="68dp"
                 android:layout_height="68dp"
                 android:background="@drawable/bg_pin_key"
+                android:fontFamily="@font/poppins_semibold"
                 android:gravity="center"
                 android:text="4"
                 android:textColor="#FFFFFF"
@@ -193,6 +199,7 @@
                 android:layout_height="68dp"
                 android:layout_marginStart="20dp"
                 android:background="@drawable/bg_pin_key"
+                android:fontFamily="@font/poppins_semibold"
                 android:gravity="center"
                 android:text="5"
                 android:textColor="#FFFFFF"
@@ -204,6 +211,7 @@
                 android:layout_height="68dp"
                 android:layout_marginStart="20dp"
                 android:background="@drawable/bg_pin_key"
+                android:fontFamily="@font/poppins_semibold"
                 android:gravity="center"
                 android:text="6"
                 android:textColor="#FFFFFF"
@@ -221,6 +229,7 @@
                 android:layout_width="68dp"
                 android:layout_height="68dp"
                 android:background="@drawable/bg_pin_key"
+                android:fontFamily="@font/poppins_semibold"
                 android:gravity="center"
                 android:text="7"
                 android:textColor="#FFFFFF"
@@ -232,6 +241,7 @@
                 android:layout_height="68dp"
                 android:layout_marginStart="20dp"
                 android:background="@drawable/bg_pin_key"
+                android:fontFamily="@font/poppins_semibold"
                 android:gravity="center"
                 android:text="8"
                 android:textColor="#FFFFFF"
@@ -243,6 +253,7 @@
                 android:layout_height="68dp"
                 android:layout_marginStart="20dp"
                 android:background="@drawable/bg_pin_key"
+                android:fontFamily="@font/poppins_semibold"
                 android:gravity="center"
                 android:text="9"
                 android:textColor="#FFFFFF"
@@ -261,11 +272,15 @@
                 android:layout_height="68dp"
                 android:background="@drawable/bg_pin_key">
 
-                <ImageView
-                    android:layout_width="30dp"
-                    android:layout_height="30dp"
+                <com.airbnb.lottie.LottieAnimationView
+                    android:id="@+id/lottieFingerprint"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
                     android:layout_gravity="center"
-                    android:src="@drawable/ic_fingerprint_white" />
+                    app:lottie_autoPlay="true"
+                    app:lottie_colorFilter="#FFFFFF"
+                    app:lottie_loop="true"
+                    app:lottie_rawRes="@raw/fingerprint" />
             </FrameLayout>
 
             <TextView
@@ -274,6 +289,7 @@
                 android:layout_height="68dp"
                 android:layout_marginStart="20dp"
                 android:background="@drawable/bg_pin_key"
+                android:fontFamily="@font/poppins_semibold"
                 android:gravity="center"
                 android:text="0"
                 android:textColor="#FFFFFF"
@@ -305,21 +321,35 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
-        <TextView
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Secured by nexi"
-            android:textColor="#9DB4CC"
-            android:textSize="15sp"
-            android:textStyle="bold" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_regular"
+                android:text="Secured by "
+                android:textColor="#9DB4CC"
+                android:textSize="13sp" />
+
+            <ImageView
+                android:layout_width="46dp"
+                android:layout_height="15dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_nexi_logo" />
+        </LinearLayout>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
+            android:fontFamily="@font/poppins_regular"
             android:text="Version 3.1.17+3127 - NEXI 1.2.3 (27)"
             android:textColor="#6A839E"
-            android:textSize="11sp" />
+            android:textSize="10.5sp" />
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

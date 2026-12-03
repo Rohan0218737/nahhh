@@ -17,6 +17,7 @@
             android:id="@+id/tvWalletTag"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins_regular"
             android:text="wallet"
             android:textColor="#EBF7F6"
             android:textSize="11.5sp" />
@@ -35,23 +36,23 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_below="@id/tvWalletTag"
-            android:layout_marginTop="3dp"
+            android:layout_marginTop="2dp"
+            android:fontFamily="@font/poppins_bold"
             android:lineSpacingMultiplier="0.94"
             android:text="CDA VENDING
 SRL"
             android:textColor="#FFFFFF"
-            android:textSize="13sp"
-            android:textStyle="bold" />
+            android:textSize="12.5sp" />
 
         <TextView
             android:id="@+id/tvCardBalance"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentBottom="true"
+            android:fontFamily="@font/poppins_bold"
             android:letterSpacing="-0.01"
             android:text="0,10 €"
             android:textColor="#FFFFFF"
-            android:textSize="33sp"
-            android:textStyle="bold" />
+            android:textSize="32sp" />
     </RelativeLayout>
 </FrameLayout>

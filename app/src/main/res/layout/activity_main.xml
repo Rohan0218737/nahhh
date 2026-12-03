@@ -36,35 +36,35 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="1dp"
+                android:fontFamily="@font/poppins_bold"
                 android:text="è l'ora del caffè?"
                 android:textColor="#FFFFFF"
-                android:textSize="18sp"
-                android:textStyle="bold" />
+                android:textSize="18sp" />
         </LinearLayout>
 
         <FrameLayout
             android:id="@+id/btnGiftHex"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+            android:layout_width="47dp"
+            android:layout_height="47dp"
             android:layout_marginEnd="8dp"
-            android:background="@drawable/bg_hexagon_white">
+            android:background="@drawable/bg_octagon_white">
 
             <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
+                android:layout_width="19dp"
+                android:layout_height="21dp"
                 android:layout_gravity="center"
                 android:src="@drawable/ic_gift_blue" />
         </FrameLayout>
 
         <FrameLayout
             android:id="@+id/btnProfileHex"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:background="@drawable/bg_hexagon_white">
+            android:layout_width="47dp"
+            android:layout_height="47dp"
+            android:background="@drawable/bg_octagon_white">
 
             <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
                 android:layout_gravity="center"
                 android:src="@drawable/ic_person_blue" />
         </FrameLayout>
@@ -76,10 +76,10 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginTop="24dp"
+        android:fontFamily="@font/poppins_bold"
         android:text="I tuoi metodi di pagamento"
         android:textColor="#FFFFFF"
-        android:textSize="18.5sp"
-        android:textStyle="bold"
+        android:textSize="18sp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/topHeaderRow" />
 
@@ -108,13 +108,13 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="34dp"
+        android:fontFamily="@font/poppins_bold"
         android:gravity="center"
-        android:lineSpacingExtra="4dp"
+        android:lineSpacingExtra="3dp"
         android:text="Stiamo cercando i distributori
 più vicini a te"
         android:textColor="#FFFFFF"
-        android:textSize="18sp"
-        android:textStyle="bold"
+        android:textSize="17.5sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/dashIndicatorContainer" />
@@ -123,7 +123,7 @@ più vicini a te"
         android:id="@+id/loadingDotsRow"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="26dp"
+        android:layout_marginTop="24dp"
         android:gravity="center"
         android:orientation="horizontal"
         app:layout_constraintEnd_toEndOf="parent"
@@ -151,29 +151,18 @@ più vicini a te"
             android:background="@drawable/bg_dot_white" />
     </LinearLayout>
 
-    <FrameLayout
-        android:id="@+id/illustrationWrapper"
-        android:layout_width="275dp"
-        android:layout_height="215dp"
-        android:layout_marginTop="14dp"
+    <com.airbnb.lottie.LottieAnimationView
+        android:id="@+id/lottieMeditationHome"
+        android:layout_width="255dp"
+        android:layout_height="255dp"
+        android:layout_marginTop="6dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/loadingDotsRow"
-        app:layout_constraintVertical_bias="0.16">
-
-        <ImageView
-            android:id="@+id/ivCoffeeGuy"
-            android:layout_width="225dp"
-            android:layout_height="188dp"
-            android:layout_gravity="bottom|center_horizontal"
-            android:scaleType="fitCenter"
-            android:src="@drawable/img_guy_chair" />
-
-        <com.breasy.prank.SteamView
-            android:id="@+id/steamView"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent" />
-    </FrameLayout>
+        app:layout_constraintVertical_bias="0.18"
+        app:lottie_autoPlay="true"
+        app:lottie_loop="true"
+        app:lottie_rawRes="@raw/meditation" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

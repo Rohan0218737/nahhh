@@ -1,9 +1,14 @@
 package com.breasy.prank
 
+import android.graphics.Color
 import android.os.Bundle
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.airbnb.lottie.LottieAnimationView
+import com.airbnb.lottie.LottieProperty
+import com.airbnb.lottie.SimpleColorFilter
+import com.airbnb.lottie.model.KeyPath
 
 class PinActivity : AppCompatActivity() {
 
@@ -13,6 +18,12 @@ class PinActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pin)
+
+        val lottieFingerprint = findViewById<LottieAnimationView>(R.id.lottieFingerprint)
+        lottieFingerprint.addValueCallback(
+            KeyPath("**"),
+            LottieProperty.COLOR_FILTER
+        ) { SimpleColorFilter(Color.WHITE) }
 
         boxes = listOf(
             findViewById(R.id.pinBox1),

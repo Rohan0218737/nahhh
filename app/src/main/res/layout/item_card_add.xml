@@ -15,17 +15,19 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins_regular"
             android:gravity="center"
             android:lineSpacingExtra="2dp"
             android:text="aggiungi metodo
 di pagamento"
             android:textColor="#B8CCE0"
-            android:textSize="13.5sp" />
+            android:textSize="13sp" />
 
         <ImageView
-            android:layout_width="32dp"
-            android:layout_height="32dp"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
             android:layout_marginTop="12dp"
+            android:alpha="0.88"
             android:src="@drawable/ic_circle_plus" />
     </LinearLayout>
 </FrameLayout>

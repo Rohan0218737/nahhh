@@ -7,7 +7,7 @@ import java.util.Locale
 import kotlin.math.roundToLong
 
 object BalanceStore {
-    private const val PREFS_NAME = "breasy_prank_prefs_v5"
+    private const val PREFS_NAME = "breasy_prank_prefs_v7"
     private const val KEY_CENTS = "balance_cents"
     private const val DEFAULT_CENTS = 10L // 0,10 € iniziale
 

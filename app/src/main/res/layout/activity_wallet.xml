@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#91C7C7">
+    android:background="#9FD0CF">
 
     <LinearLayout
         android:id="@+id/walletTopBar"
@@ -65,7 +65,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="credito residuo"
-                android:textColor="#EBF7F6"
+                android:textColor="#F2FAFA"
                 android:textSize="13sp" />
 
             <TextView
@@ -80,44 +80,50 @@
         </LinearLayout>
     </LinearLayout>
 
-    <LinearLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/walletSheetRoot"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:background="@drawable/bg_wallet_sheet"
         android:clipChildren="false"
         android:clipToPadding="false"
-        android:orientation="vertical"
-        android:paddingStart="20dp"
-        android:paddingTop="24dp"
-        android:paddingEnd="20dp"
-        android:paddingBottom="24dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toBottomOf="@id/walletSummaryRow">
 
         <TextView
+            android:id="@+id/tvRicaricaTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="24dp"
             android:text="Ricarica"
             android:textColor="#09142A"
             android:textSize="20sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
+            android:id="@+id/tvRicaricaSubtitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
             android:layout_marginTop="2dp"
             android:text="scegli il metodo di ricarica"
             android:textColor="#222B38"
-            android:textSize="14sp" />
+            android:textSize="14sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvRicaricaTitle" />
 
         <FrameLayout
             android:id="@+id/coinTopupContainer"
             android:layout_width="match_parent"
             android:layout_height="164dp"
-            android:layout_marginStart="6dp"
-            android:layout_marginTop="24dp"
-            android:layout_marginEnd="6dp"
-            android:clipChildren="false">
+            android:layout_marginStart="26dp"
+            android:layout_marginTop="22dp"
+            android:layout_marginEnd="26dp"
+            android:clipChildren="false"
+            app:layout_constraintTop_toBottomOf="@id/tvRicaricaSubtitle">
 
             <LinearLayout
                 android:id="@+id/btnCoinsTopup"
@@ -152,24 +158,30 @@ con monete"
         </FrameLayout>
 
         <TextView
+            android:id="@+id/tvOrTopup"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
             android:layout_marginTop="14dp"
             android:text="oppure ricarica con"
             android:textColor="#222B38"
-            android:textSize="14sp" />
+            android:textSize="14sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/coinTopupContainer" />
 
         <LinearLayout
             android:id="@+id/btnWalletGpay"
             android:layout_width="match_parent"
             android:layout_height="72dp"
+            android:layout_marginStart="20dp"
             android:layout_marginTop="14dp"
+            android:layout_marginEnd="20dp"
             android:background="@drawable/bg_gpay_row"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingStart="16dp"
-            android:paddingEnd="16dp">
+            android:paddingEnd="16dp"
+            app:layout_constraintTop_toBottomOf="@id/tvOrTopup">
 
             <ImageView
                 android:layout_width="78dp"
@@ -205,13 +217,107 @@ con monete"
             android:id="@+id/btnWalletAddMethod"
             android:layout_width="match_parent"
             android:layout_height="46dp"
+            android:layout_marginStart="20dp"
             android:layout_marginTop="18dp"
+            android:layout_marginEnd="20dp"
             android:background="@drawable/bg_outlined_blue_btn"
             android:gravity="center"
             android:text="Aggiungi metodo di ricarica"
             android:textColor="#2388D9"
             android:textSize="14.5sp"
-            android:textStyle="bold" />
-    </LinearLayout>
+            android:textStyle="bold"
+            app:layout_constraintTop_toBottomOf="@id/btnWalletGpay" />
+
+        <!-- Pannello blu scuro che compare sotto le monete quando si clicca "Premi qui per iniziare la ricarica con monete" -->
+        <LinearLayout
+            android:id="@+id/coinSearchSheet"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="1dp"
+            android:background="@drawable/bg_coin_search_sheet"
+            android:clickable="true"
+            android:elevation="8dp"
+            android:focusable="true"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingStart="24dp"
+            android:paddingTop="24dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="14dp"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/coinTopupContainer">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:lineSpacingExtra="3dp"
+                android:text="Stiamo cercando i
+distributori più vicini a te"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:lineSpacingExtra="2dp"
+                android:text="Assicurati di essere davanti ad un
+distributore CDA VENDING SRL"
+                android:textColor="#C2CEDE"
+                android:textSize="13.5sp" />
+
+            <LinearLayout
+                android:id="@+id/coinLoadingDotsRow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <View
+                    android:id="@+id/coinDot1"
+                    android:layout_width="5.5dp"
+                    android:layout_height="5.5dp"
+                    android:background="@drawable/bg_dot_white" />
+
+                <View
+                    android:id="@+id/coinDot2"
+                    android:layout_width="5.5dp"
+                    android:layout_height="5.5dp"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/bg_dot_white" />
+
+                <View
+                    android:id="@+id/coinDot3"
+                    android:layout_width="5.5dp"
+                    android:layout_height="5.5dp"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/bg_dot_white" />
+            </LinearLayout>
+
+            <FrameLayout
+                android:layout_width="245dp"
+                android:layout_height="0dp"
+                android:layout_marginTop="8dp"
+                android:layout_weight="1">
+
+                <ImageView
+                    android:layout_width="205dp"
+                    android:layout_height="172dp"
+                    android:layout_gravity="bottom|center_horizontal"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/img_guy_chair" />
+
+                <com.breasy.prank.SteamView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+            </FrameLayout>
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

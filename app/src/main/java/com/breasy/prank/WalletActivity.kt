@@ -1,22 +1,35 @@
 package com.breasy.prank
 
+import android.animation.AnimatorListenerAdapter
+import android.animation.AnimatorSet
+import android.animation.ObjectAnimator
 import android.animation.ValueAnimator
 import android.app.AlertDialog
+import android.graphics.Color
+import android.os.Build
 import android.os.Bundle
 import android.text.InputType
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowInsetsController
+import android.view.animation.AccelerateDecelerateInterpolator
+import android.view.animation.DecelerateInterpolator
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import java.util.Locale
 
 class WalletActivity : AppCompatActivity() {
 
     private lateinit var tvWalletAmount: TextView
+    private lateinit var btnCoinsTopup: View
+    private lateinit var coinSearchSheet: View
+    private var isCoinSearchOpen = false
+    private var dotsStarted = false
     private var currentCents: Long = 10L
     private var secretTapCount = 0
     private var lastTapTime = 0L
@@ -27,18 +40,46 @@ class WalletActivity : AppCompatActivity() {
 
         currentCents = BalanceStore.getCents(this)
         tvWalletAmount = findViewById(R.id.tvWalletAmount)
+        btnCoinsTopup = findViewById(R.id.btnCoinsTopup)
+        coinSearchSheet = findViewById(R.id.coinSearchSheet)
+
         tvWalletAmount.text = BalanceStore.formatCents(currentCents)
 
         findViewById<View>(R.id.btnWalletBack).setOnClickListener {
-            finish()
+            if (isCoinSearchOpen) {
+                closeCoinSearchSheet()
+            } else {
+                finish()
+            }
         }
+
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (isCoinSearchOpen) {
+                    closeCoinSearchSheet()
+                } else {
+                    finish()
+                }
+            }
+        })
 
         findViewById<View>(R.id.walletBalanceTrigger).setOnClickListener {
             registerSecretTap()
         }
 
         findViewById<View>(R.id.coinTopupContainer).setOnClickListener {
-            Toast.makeText(this, "Avvicinati a un distributore per ricaricare", Toast.LENGTH_SHORT).show()
+            if (isCoinSearchOpen) {
+                closeCoinSearchSheet()
+            } else {
+                openCoinSearchSheet()
+            }
+        }
+
+        // Toccando lo spazio libero del foglio bianco sopra il pannello blu si richiude la ricerca
+        findViewById<View>(R.id.walletSheetRoot).setOnClickListener {
+            if (isCoinSearchOpen) {
+                closeCoinSearchSheet()
+            }
         }
 
         findViewById<View>(R.id.btnWalletGpay).setOnClickListener {
@@ -47,6 +88,100 @@ class WalletActivity : AppCompatActivity() {
 
         findViewById<View>(R.id.btnWalletAddMethod).setOnClickListener {
             Toast.makeText(this, "Nessun nuovo metodo disponibile", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun openCoinSearchSheet() {
+        isCoinSearchOpen = true
+        btnCoinsTopup.setBackgroundResource(R.drawable.bg_navy_coins_btn_active)
+        setNavigationBarTheme(dark = true)
+
+        coinSearchSheet.visibility = View.VISIBLE
+        coinSearchSheet.post {
+            val slideFrom = coinSearchSheet.height.toFloat().coerceAtLeast(600f)
+            coinSearchSheet.translationY = slideFrom
+            coinSearchSheet.animate()
+                .translationY(0f)
+                .setDuration(260L)
+                .setInterpolator(DecelerateInterpolator())
+                .start()
+        }
+
+        if (!dotsStarted) {
+            dotsStarted = true
+            startCoinDotsWaveAnimation()
+        }
+    }
+
+    private fun closeCoinSearchSheet() {
+        isCoinSearchOpen = false
+        btnCoinsTopup.setBackgroundResource(R.drawable.bg_navy_coins_btn)
+        setNavigationBarTheme(dark = false)
+
+        val slideTo = coinSearchSheet.height.toFloat().coerceAtLeast(600f)
+        coinSearchSheet.animate()
+            .translationY(slideTo)
+            .setDuration(220L)
+            .setInterpolator(DecelerateInterpolator())
+            .withEndAction {
+                if (!isCoinSearchOpen) {
+                    coinSearchSheet.visibility = View.GONE
+                }
+            }
+            .start()
+    }
+
+    private fun setNavigationBarTheme(dark: Boolean) {
+        window.navigationBarColor = if (dark) Color.parseColor("#213550") else Color.parseColor("#F4F4F4")
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            window.insetsController?.setSystemBarsAppearance(
+                if (dark) 0 else WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,
+                WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
+            )
+        }
+    }
+
+    private fun startCoinDotsWaveAnimation() {
+        val density = resources.displayMetrics.density
+        val jumpPx = -5.0f * density
+        val dots = listOf<View>(
+            findViewById(R.id.coinDot1),
+            findViewById(R.id.coinDot2),
+            findViewById(R.id.coinDot3)
+        )
+        dots.forEachIndexed { index, dot ->
+            val jumpUp = ObjectAnimator.ofFloat(dot, "translationY", 0f, jumpPx).apply {
+                duration = 320L
+                interpolator = AccelerateDecelerateInterpolator()
+            }
+            val jumpDown = ObjectAnimator.ofFloat(dot, "translationY", jumpPx, 0f).apply {
+                duration = 320L
+                interpolator = AccelerateDecelerateInterpolator()
+            }
+            val pause = ObjectAnimator.ofFloat(dot, "translationY", 0f, 0f).apply {
+                duration = 420L
+            }
+            val alphaPulse = ObjectAnimator.ofFloat(dot, "alpha", 0.45f, 1.0f, 0.45f).apply {
+                duration = 640L
+            }
+            val wave = AnimatorSet().apply {
+                play(jumpUp).with(alphaPulse)
+                play(jumpDown).after(jumpUp)
+                play(pause).after(jumpDown)
+            }
+            AnimatorSet().apply {
+                play(wave)
+                startDelay = (index * 165).toLong()
+                addListener(object : AnimatorListenerAdapter() {
+                    override fun onAnimationEnd(animation: android.animation.Animator) {
+                        if (dot.isAttachedToWindow) {
+                            startDelay = 0L
+                            start()
+                        }
+                    }
+                })
+                start()
+            }
         }
     }
 

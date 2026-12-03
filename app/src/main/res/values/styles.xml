@@ -12,12 +12,12 @@
     </style>
 
     <style name="Theme.BreasyWallet" parent="Theme.MaterialComponents.Light.NoActionBar">
-        <item name="colorPrimary">#91C7C7</item>
-        <item name="colorPrimaryDark">#91C7C7</item>
+        <item name="colorPrimary">#9FD0CF</item>
+        <item name="colorPrimaryDark">#9FD0CF</item>
         <item name="colorAccent">#2994E2</item>
-        <item name="android:windowBackground">#91C7C7</item>
-        <item name="android:statusBarColor">#91C7C7</item>
-        <item name="android:navigationBarColor">#FAFAFA</item>
+        <item name="android:windowBackground">#9FD0CF</item>
+        <item name="android:statusBarColor">#9FD0CF</item>
+        <item name="android:navigationBarColor">#F4F4F4</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowLightNavigationBar">true</item>
     </style>
